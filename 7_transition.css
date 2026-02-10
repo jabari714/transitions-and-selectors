@@ -1,0 +1,209 @@
+/* =====================================================
+   BASE
+   ===================================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: #ffffff;
+}
+
+/* =====================================================
+   LEFT NAVIGATION
+   ===================================================== */
+
+nav#menuItems {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 15%;
+    min-width: 240px;
+    height: 100vh;
+    background: black;
+}
+
+nav#menuItems button {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    font-size: 22px;
+    color: white;
+    background: #0033ff;
+    cursor: pointer;
+}
+
+nav#menuItems button:hover {
+    background: goldenrod;
+    color: black;
+}
+
+/* =====================================================
+   JUMP MENU (RECENT ARTICLES)
+   ===================================================== */
+
+#jumpMenu {
+    display: none;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    background: goldenrod;
+}
+
+#recentArticles:hover + #jumpMenu,
+#jumpMenu:hover {
+    display: block;
+}
+
+#jumpMenu li a {
+    display: block;
+    padding: 6px 10px;
+    text-decoration: none;
+    color: blue;
+    background: goldenrod;
+}
+
+#jumpMenu li a:hover {
+    background: #0033ff;
+    color: white;
+}
+
+/* =====================================================
+   MAIN CONTENT
+   ===================================================== */
+
+main {
+    margin-left: 15%;
+}
+
+/* =====================================================
+   FIXED HEADER
+   ===================================================== */
+
+header {
+    position: fixed;
+    top: 0;
+    left: 15%;
+    right: 0;
+    height: 120px;
+    background: red;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+header p {
+    margin: 0;
+    font-size: 56px;
+    font-family: "Times New Roman", Times, serif;
+}
+
+/* =====================================================
+   PAGE TITLE
+   ===================================================== */
+
+h1 {
+    margin-top: 150px;
+    text-align: center;
+    font-size: 44px;
+}
+
+/* =====================================================
+   ARTICLES GRID
+   ===================================================== */
+
+#container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 20px;
+}
+
+#container article {
+    width: 300px;
+    margin: 20px;
+    padding: 16px;
+    background: #f5f5f5;
+    color: #cccccc;               /* light text initially */
+    max-height: 220px;
+    overflow: hidden;
+    transition: color 2s, max-height 2s;
+}
+
+/* Hover expand + darken */
+#container article:hover {
+    color: #333333;
+    max-height: 900px;
+}
+
+/* =====================================================
+   ARTICLE TEXT RULES
+   ===================================================== */
+
+/* First letter of MAIN paragraph ONLY */
+#container article p:first-of-type::first-letter {
+    font-family: "Times New Roman", Times, serif;
+    font-size: 36px;
+}
+
+/* Read more paragraph unaffected */
+#container article p:last-of-type {
+    font-size: 14px;
+}
+
+/* =====================================================
+   READ MORE + ARROW (FINAL FIX)
+   ===================================================== */
+
+/* Always targets the Read more link */
+#container article p:last-of-type a {
+    text-decoration: underline;
+    position: relative;
+    padding-right: 22px;
+}
+
+/* Arrow image next to Read more */
+#container article p:last-of-type a::after {
+    content: "";
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    margin-left: 6px;
+    background: url("./arrow.png") no-repeat center center;
+    background-size: contain;
+    vertical-align: middle;
+}
+
+/* =====================================================
+   THANK YOU BOX
+   ===================================================== */
+
+#thanks {
+    position: fixed;
+    bottom: 0;
+    right: 0;
+    background: #66ccff;
+    padding: 12px 18px;
+}
+
+#thanks a {
+    text-decoration: none;
+    font-size: 20px;
+    color: blue;
+}
+
+/* =====================================================
+   FOOTER
+   ===================================================== */
+
+footer {
+    padding: 30px;
+    background: #eeeeee;
+}
+
+footer p {
+    font-size: 22px;
+}
